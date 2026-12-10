@@ -8,6 +8,8 @@ import site from '../site.config.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(root, 'src');
 const DIST = join(root, 'dist');
+// BASE_PATH=/cesorf-new-web → vista previa en GitHub Pages (subcarpeta). Vacío en local y en producción.
+const BASE = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
 
 const read = (p) => readFile(p, 'utf8');
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -43,6 +45,19 @@ async function replaceAsync(str, re, fn) {
   return str.replace(re, () => results[i++]);
 }
 
+// Prefija las rutas absolutas del sitio (/assets/…, /metodologias/) con BASE y marca la vista previa como noindex.
+// Las URL completas (https://cesoft.co/… del canonical y el JSON-LD) no se tocan.
+function withBase(html) {
+  if (!BASE) return html;
+  html = html
+    .replace(/\b(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`)
+    .replace(/\bsrcset="([^"]*)"/g, (_, set) => `srcset="${set.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`)}"`);
+  const noindex = '<meta name="robots" content="noindex, nofollow">';
+  return /<meta\s+name="robots"[^>]*>/i.test(html)
+    ? html.replace(/<meta\s+name="robots"[^>]*>/gi, noindex)
+    : html.replace(/<head>/i, `<head>\n    ${noindex}`);
+}
+
 function minifyCss(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -72,7 +87,7 @@ async function build() {
     const tpl = srcFile && existsSync(srcFile) ? await read(srcFile) : pendingTpl;
     const out = join(DIST, page.path, 'index.html');
     await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, await render(tpl, { ...page, label: page.label ?? page.nav }));
+    await writeFile(out, withBase(await render(tpl, { ...page, label: page.label ?? page.nav })));
   }
 
   // Sitemap (solo páginas aprobadas)
@@ -85,7 +100,7 @@ async function build() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
 
-  console.log(`✓ Build listo en dist/ — ${site.pages.length} páginas (${site.pages.filter((p) => p.status === 'aprobado').length} aprobadas)`);
+  console.log(`✓ Build listo en dist/ — ${site.pages.length} páginas (${site.pages.filter((p) => p.status === 'aprobado').length} aprobadas)${BASE ? ` · base ${BASE}` : ''}`);
 }
 
 build().catch((err) => {

@@ -10,11 +10,20 @@ npm run dev          # build + servidor local → http://localhost:4321
 npm run build        # genera dist/
 npm run check:copy   # verifica que el copy del cliente está íntegro (sin omisiones ni textos añadidos)
 npm run capture      # PNG escritorio + PNG móvil + PDF de una página en entregables/ (con el servidor corriendo)
+npm run build:elementor  # paquete para WordPress + Elementor en elementor/ (ver elementor/00-LEEME.md)
 ```
 
 Requiere Node 20+. Sin dependencias: después de clonar, `npm run dev` funciona directamente.
 
-`dist/` y `entregables/` no se suben al repositorio; se regeneran con `npm run build` y `npm run capture`.
+`dist/`, `entregables/` y `elementor/` no se suben al repositorio; se regeneran con `npm run build`, `npm run capture` y `npm run build:elementor`.
+
+## Vista previa para el cliente (GitHub Pages)
+
+Cada push a `main` publica el sitio en **https://crnustes.github.io/cesorf-new-web/** (`.github/workflows/pages.yml`).
+El workflow corre `check:copy` primero: si el copy no está íntegro, no se publica.
+La vista previa sale con `noindex` para no competir con cesoft.co. Requisito único en el repo: *Settings → Pages → Source: GitHub Actions*.
+
+`BASE_PATH=/cesorf-new-web npm run build` reproduce localmente el build de Pages (rutas con el prefijo de la subcarpeta).
 
 ## Estructura
 

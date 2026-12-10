@@ -1,6 +1,19 @@
 # Migración a WordPress + Elementor (solo después de la aprobación del cliente)
 
-Se hará vía MCP de Elementor. Este documento fija cómo se traduce el prototipo para que el paso sea mecánico.
+## Ruta 1 — Paquete HTML (montaje inmediato, idéntico al prototipo)
+
+`npm run build:elementor` genera `elementor/` desde el build aprobado:
+- `cesoft-child.zip`: child theme de Hello Elementor con el CSS, el JS, las imágenes, el header y el footer.
+- `paginas/*.html`: una por página aprobada, para pegar en **un widget HTML** (incluye su JSON-LD).
+- `raiz/`: robots.txt, llms.txt y las redirecciones 301 del mapa v7 §8.1 en CSV (separadas en activables ya / pendientes).
+- `00-LEEME.md`: pasos de montaje y title / meta description de cada página para Rank Math.
+
+Nada se edita a mano en WordPress: se cambia el prototipo y se regenera el paquete. El contenido no es editable
+con widgets nativos; si el cliente necesita editar textos él mismo, pasar a la Ruta 2 página por página.
+
+## Ruta 2 — Widgets nativos vía MCP de Elementor
+
+Este apartado fija cómo se traduce el prototipo para que el paso sea mecánico.
 
 ## 1. Globales primero
 | Prototipo (`tokens.css`) | Elementor |
