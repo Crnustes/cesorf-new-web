@@ -1,0 +1,6 @@
+node_modules/
+dist/
+entregables/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Tokens de diseño — paleta oficial Cesoft + INN (extraída de los logos)
+   Se mapean 1:1 a Variables globales de Elementor. Ver docs/elementor-migracion.md
+   ========================================================================== */
+
+:root {
+  /* Marca Cesoft */
+  --c-blue: #006699; /* primario — 6.2:1 sobre blanco */
+  --c-blue-600: #00557f;
+  --c-sky: #0888ba; /* acento, solo tamaños grandes */
+  --c-navy: #0a2e45; /* secciones oscuras */
+  --c-navy-900: #071f2f;
+
+  /* Marca INN */
+  --c-green: #45a933; /* hexágono INN — decorativo */
+  --c-green-text: #23701f; /* verde para texto — 6:1 */
+  --c-purple: #60256d; /* letras INN */
+  --c-star: #f4fa20; /* estrellas INN — resaltador */
+  --c-blue-22: #2a489e; /* sello 22 años */
+
+  /* Neutros */
+  --c-ink: #0f1d26;
+  --c-text: #2b3a44;
+  --c-muted: #5b6a73;
+  --c-line: #dde3e6;
+  --c-line-strong: #0f1d26;
+  --c-surface: #ffffff;
+  --c-surface-2: #f4f6f5;
+  --c-line-dark: rgba(255, 255, 255, 0.16);
+
+  /* Tipografía */
+  --ff-sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --ff-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-s: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-read: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); /* párrafos de lectura */
+  --fs-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-h4: 1.25rem;
+  --fs-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.2vw, 3.4rem);
+  --fs-h1: clamp(2.6rem, 1.6rem + 4.6vw, 5.6rem);
+  --fs-stat: clamp(2.6rem, 2rem + 2.4vw, 4.2rem);
+
+  /* Espaciado */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* Forma */
+  --radius: 4px;
+  --radius-l: 8px;
+
+  /* Layout */
+  --container: 1240px;
+  --measure: 40rem; /* ancho óptimo de lectura (~70 caracteres) */
+  --gutter: clamp(1.25rem, 0.75rem + 2.4vw, 3rem);
+  --header-h: 76px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

@@ -1,0 +1,31 @@
+# cesoft.co — robots.txt
+# Buscadores y motores de IA tienen acceso explícito (estrategia GEO).
+
+User-agent: *
+Allow: /
+Disallow: /my-account/
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://cesoft.co/sitemap.xml
