@@ -9,6 +9,7 @@
 | Pie de página | «Contacto», «Sitio», «Legal», «Cali · Bogotá · Medellín», «Política de privacidad», «Declaración de accesibilidad», «© 2026 Cesoft Colombia», «INN · Escuela de Innovación Cesoft Colombia» |
 | Pie: contacto | WhatsApp +57 300 545 3177 · asistente@cesoft.co (tomados del sitio vigente cesoft.co) |
 | Accesibilidad | «Saltar al contenido», «Menú» |
+| Alt logo (header y pie) | «INN, Escuela de Innovación Cesoft Colombia» |
 | Alt foto hero | «Grupo de personas dibujando flechas y diagramas sobre un pliego de papel durante un taller» |
 | Alt foto PersoNNa | «Participantes de un taller presencial riendo, abrazándose y moviéndose en círculo dentro de un salón» |
 | Alt foto LiveOnLine | «Persona explicando una idea con las manos junto a un portátil durante una sesión» |
@@ -21,7 +22,8 @@
 5. **Ronda 2 (rev10):** los ajustes de redacción hechos al aplicar los cambios del cliente, el microtexto «Aviso por correo…» y el botón «webinar»/«webinars» están en `cambios-rev10.md`.
 
 ## Recursos de marca en uso (originales en content/media/)
-- `marca/cesoft-logo-2026.png` — logo oficial (200×92, falta versión SVG y negativa)
+- `marca/inn-logo-hexagono.png` — **logo oficial (INN)**, en header, pie y JSON-LD desde 2026-12-10 (512 px, falta versión SVG y negativa)
+- `marca/cesoft-logo-2026.png` — logo anterior de Cesoft Colombia; ya no se usa en el sitio
 - `marca/inn-simbolo.png` y `marca/sello-22-anos.png` — tomados de cesoft.co
 - `fotos/01-hero-taller-personna-gemini.jpg` — foto del hero **generada con Gemini** (provisional). Reemplazar por foto real de un taller PersoNNa cuando exista (ver A4)
 - `fotos/02-personna-presencial-gemini.jpg` — **generada con Gemini** (provisional). Reemplazar por foto real (ver A4)

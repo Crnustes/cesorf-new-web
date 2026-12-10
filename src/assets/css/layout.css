@@ -147,9 +147,10 @@ body {
   flex: none;
 }
 
+/* Logo INN: hexágono casi cuadrado, más alto que el antiguo logotipo horizontal */
 .brand img {
   width: auto;
-  height: 46px;
+  height: 56px;
 }
 
 .site-nav__list {
@@ -322,6 +323,10 @@ body {
   display: grid;
   gap: var(--sp-5);
   align-content: start;
+}
+
+.site-footer__brand .brand img {
+  height: 80px;
 }
 
 .site-footer__title {
