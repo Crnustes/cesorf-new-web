@@ -636,7 +636,8 @@
 }
 
 .cta h2 {
-  font-size: clamp(2.8rem, 1rem + 4.5vw, 5.5rem);
+  font-size: clamp(2.6rem, 1rem + 3.8vw, 4.8rem);
+  overflow-wrap: break-word;
   color: #fff;
 }
 
@@ -982,4 +983,49 @@
     transform: none;
     transition: none;
   }
+}
+
+/* ==========================================================================
+   Variantes compartidas por las landings interiores
+   ========================================================================== */
+
+/* Cifras escritas como frase completa (así vienen en algunos copys) */
+.stats--sentences .stats__value {
+  font-size: var(--fs-s);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--c-text);
+}
+
+.stats--sentences .stats__value strong {
+  margin-bottom: var(--sp-2);
+}
+
+/* Cuatro piezas en lugar de tres */
+@media (min-width: 960px) {
+  .pieces--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Frase destacada sobre fondo claro */
+.statement--light {
+  color: var(--c-ink);
+  border-top-color: var(--c-line);
+}
+
+.statement--light .hl {
+  color: inherit;
+  background-image: linear-gradient(transparent 58%, rgba(244, 250, 32, 0.85) 58%, rgba(244, 250, 32, 0.85) 92%, transparent 92%);
+}
+
+/* Separación entre la cabecera del capítulo y el bloque que la sigue */
+.chapter__grid + :not(.block-label) {
+  margin-top: var(--sp-7);
+}
+
+/* Resaltador sobre fondo oscuro: subrayado verde, texto blanco (contraste AA) */
+.section--dark .hl {
+  color: #fff;
+  background-image: linear-gradient(transparent 86%, var(--c-green) 86%);
 }

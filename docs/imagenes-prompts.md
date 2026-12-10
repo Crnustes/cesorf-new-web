@@ -26,6 +26,8 @@ Los espacios para fotos ya están en la maqueta: se ven como recuadros rayados c
 | `02-personna-presencial.jpg` | 3:2 · 1500×1000 | Modalidad PersoNNa — ✅ **puesta** (Gemini, 1260×840, provisional) |
 | `03-liveonline-virtual.jpg` | 3:2 · 1500×1000 | Modalidad LiveOnLine — ✅ **puesta** (foto del cliente, 2026-11-27) |
 | `og-home.jpg` | 1200×630 | Vista previa al compartir en redes y WhatsApp |
+| `04-consultoria-hero.jpg` | 4:5 · 1600×2000 | Consultoría: hero (prompt 04 abajo) |
+| `05-coaching-ejecutivo.jpg` | 3:2 · 1500×1000 | Consultoría: coaching (prompt 05 abajo) |
 
 ## C. Prompts de respaldo (solo si no hay fotos reales)
 
@@ -49,3 +51,9 @@ Reglas para que **no parezca IA**:
 > Top-down documentary photo of a white paper tablecloth covered with hand-drawn diagrams, sticky notes in blue, green and yellow, several hands holding markers entering the frame from the edges, empty space on the left third, natural light, 35mm, grain --ar 1.91:1 --style raw
 
 *(El texto del OG se superpone en diseño, nunca se genera dentro de la imagen.)*
+
+**04 — Consultoría, hero (4:5)** · para Gemini
+> A candid documentary photograph of a strategy consulting session inside a Colombian company. A senior consultor in his late 50s, grey hair, open-collar shirt, stands at a whiteboard wall covered with hand-drawn boxes, arrows and sticky notes in blue, green and yellow, pointing at one part while three executives in their 30s to 50s, seated around a meeting table with laptops closed and printed documents, listen and one of them takes notes by hand. Ordinary corporate meeting room in Cali, large window with soft natural daylight from the left, a plant, coffee cups. Shot on a 35mm film camera, 35mm lens, from the corner of the room at eye level, shallow depth of field, natural film grain, muted realistic colors, real skin texture. Vertical portrait orientation, 4:5 aspect ratio. Nobody looks at the camera, no posed smiles, no readable text or letters on the whiteboard or documents, no logos, no watermarks. It must look like an unedited photo by a photojournalist, not an illustration, not a 3D render, not a stock photo.
+
+**05 — Coaching ejecutivo (3:2)** · para Gemini
+> A candid documentary photograph of an executive coaching conversation. Two people sitting face to face in armchairs near a window in a quiet office: a female coach in her 50s, listening attentively with a notebook on her lap, and a male executive in his 40s, leaning forward, gesturing with one hand while he thinks out loud. A small table between them with two cups of coffee. Warm natural afternoon light, plain walls, a bookshelf softly out of focus. Shot on a 35mm film camera, 50mm lens, from the side at seated eye level, shallow depth of field, natural film grain, muted realistic colors, real skin texture. Horizontal landscape orientation, 3:2 aspect ratio. Nobody looks at the camera, no posed smiles, no readable text, no logos, no watermarks. It must look like an unedited documentary photo, not an illustration, not a 3D render, not a stock photo.

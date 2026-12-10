@@ -29,3 +29,22 @@
 - `editorial/libros-fredy-trujillo.png` — composición de portadas tomada de cesoft.co
 
 Listado completo de imágenes necesarias: `imagenes-prompts.md`.
+
+## Metodologías y Consultoría (2026-12-09)
+
+### Textos de interfaz nuevos (requieren aprobación)
+| Dónde | Texto |
+| --- | --- |
+| Índices de ambas páginas | «En esta página» |
+| Fichas de metodologías sin logo | Número de la ficha dentro de un hexágono (03, 05, 10, 11, 12) |
+| Alt de logos | «Logo de KMi evolution©», «Logo de MTCi©», «Logo de MAe©, Aprendizaje EmoActivo», «Logo de mIGI©» |
+| Alt de portadas | «Portada de Innovación Sustentable©» (y «…, edición de tapa dura»), «Portada de EGE, Vol. 1: Gerencia esencial», «Portada de EGE, Vol. 2: Alta gerencia», «Portada de Marketing Estratégico» |
+| Metodologías: sesión EmoActiva | Ilustración de mesas de 4 y 5 personas (sin texto). Reutiliza las fotos PersoNNa y LiveOnLine del Home |
+
+### Para consultar con el cliente / copywriter (sin tocar el copy)
+1. **Número de desarrollos:** Metodologías dice «veintitrés» / «23 desarrollos registrados»; Consultoría y el Home dicen «28 desarrollos». ¿Cuál es la cifra correcta, o son conceptos distintos (23 modelos y metodologías + 5 libros = 28)? Si es así, convendría decirlo igual en las tres páginas.
+2. **/unidades-de-aprendizaje/:** el copy de Metodologías enlaza a esa ruta, que no está en el mapa v7. Por ahora es una página provisional (noindex).
+3. **Destinos de los botones de Consultoría:** el copy no trae enlaces. Se usó «Agendar conversación consultiva» → /contacto/ y «Vea los Talleres EmoActivos» → /talleres-emoactivos/.
+4. **Logos asignados por deducción:** el logo de Storytelling se usó para «Así es la historia©» y el de Blue Soft para «STPV©» (que usa el software Blue Soft©). Confirmar. Creación Sinéctica©, Design Feelin' Café©, WCC©, VER© y Programa NEO© no tienen logo en el material recibido.
+5. **Portadas de Innovación Sustentable:** llegaron dos (amarilla y la del pájaro, «tapa dura»). ¿Cuál es el Vol. 1 y cuál el Vol. 2? También llegó una segunda versión de EGE Gerencia esencial por WhatsApp; se usó la otra. ¿Cuál es la definitiva?
+6. **Libros:** el texto dice «Marketing Estratégico» en proceso editorial con la Universidad del Valle, y en la ficha aparece el año 2025. Confirmar que es correcto.

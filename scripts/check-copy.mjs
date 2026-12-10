@@ -11,20 +11,22 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Etiquetas estructurales del documento de copy: no son texto visible.
 const LABEL_PREFIXES = ['Title:', 'Meta description:', 'Eyebrow:', 'H1:', 'Subheadline:', 'CTA principal:', 'Microcopy:', 'CTA secundario:'];
-const SKIP_LINES = new Set(['META', 'HERO', 'Franja de credibilidad']);
+const SKIP_LINES = new Set(['META', 'HERO', 'Franja de credibilidad', '---']);
 
 const norm = (s) => s.normalize('NFC').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
 
 function cleanMd(s) {
   return s
-    .replace(/\\([|\-.#*_\[\]()])/g, '$1') // escapes de markdown
+    .replace(/^>\s?/, '') // citas
+    .replace(/`/g, '') // código en línea (algunos copys marcan así los textos)
+    .replace(/\\([|\-.#*_\[\]()!])/g, '$1') // escapes de markdown
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // enlaces → texto
     .replace(/\*\*|\*|__/g, '') // énfasis
     .replace(/^#{1,6}\s*/, '') // encabezados
     .replace(/^\s*(?:[*-]|\d+\.)\s+/, ''); // viñetas
 }
 
-function copySegments(md) {
+function copySegments(md, skip = []) {
   const segments = [];
   for (const raw of md.split(/\r?\n/)) {
     const line = raw.trim();
@@ -33,7 +35,8 @@ function copySegments(md) {
     for (const cell of cells) {
       let text = norm(cleanMd(cell.trim()));
       for (const label of LABEL_PREFIXES) if (text.startsWith(label)) text = norm(text.slice(label.length));
-      if (text && !SKIP_LINES.has(text)) segments.push(text);
+      // skip: líneas de metadatos del documento de copy (encabezado de versión, firma), definidas por página
+      if (text && !SKIP_LINES.has(text) && !skip.some((s) => text.startsWith(s))) segments.push(text);
     }
   }
   return segments;
@@ -72,7 +75,7 @@ let failures = 0;
 for (const page of site.pages.filter((p) => p.copy && p.status === 'aprobado')) {
   const md = await readFile(join(root, page.copy), 'utf8');
   const html = await readFile(join(root, 'dist', page.path, 'index.html'), 'utf8');
-  const segments = copySegments(md);
+  const segments = copySegments(md, page.copySkip);
   const { haystack, blocks } = htmlTexts(html);
   const copyText = norm(segments.join(' '));
 

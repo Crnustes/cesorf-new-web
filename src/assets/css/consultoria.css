@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Consultoría (/consultoria/)
+   ========================================================================== */
+
+/* --- Compromisos del acompañamiento ---------------------------------------- */
+
+.promises {
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+  padding: var(--sp-6) 0 0;
+  list-style: none;
+  border-top: 2px solid var(--c-line-strong);
+}
+
+.promises li {
+  position: relative;
+  padding-left: 2.6rem;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+
+.promises li::before { /* hexágono con visto bueno */
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 1.6rem;
+  height: 1.8rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 52'%3E%3Cpath d='M23 1.5 44.5 13.75v24.5L23 50.5 1.5 38.25v-24.5Z' fill='%2345a933'/%3E%3Cpath d='m14 27 6 6 12-13' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* --- Proceso de innovación: la frase del copy en cinco pasos --------------- */
+
+.flow {
+  display: grid;
+  gap: var(--sp-4);
+  counter-reset: flow;
+}
+
+.flow span {
+  position: relative;
+  display: block;
+  padding: var(--sp-5) var(--sp-5) var(--sp-5) 4.4rem;
+  font-family: var(--ff-serif);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--c-ink);
+  background: var(--c-surface-2);
+  border-radius: var(--radius-l);
+  counter-increment: flow;
+}
+
+.flow span::before { /* número en hexágono */
+  content: counter(flow);
+  position: absolute;
+  left: var(--sp-5);
+  top: var(--sp-5);
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.4rem;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-s);
+  font-weight: 800;
+  color: #fff;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 52'%3E%3Cpath d='M23 1.5 44.5 13.75v24.5L23 50.5 1.5 38.25v-24.5Z' fill='%23006699'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.flow span:last-child {
+  color: #fff;
+  background: var(--c-navy);
+}
+
+.flow span:last-child::before {
+  color: var(--c-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 52'%3E%3Cpath d='M23 1.5 44.5 13.75v24.5L23 50.5 1.5 38.25v-24.5Z' fill='%23f4fa20'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 1000px) {
+  .flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+
+  .flow span {
+    padding: 4.4rem var(--sp-5) var(--sp-5);
+  }
+
+  .flow span:not(:last-child)::after { /* flecha hacia el siguiente paso */
+    content: '';
+    position: absolute;
+    top: calc(var(--sp-5) + 1.2rem);
+    right: calc(var(--sp-3) * -1 - 2px);
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    background: var(--c-surface);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+}
+
+/* Los pasos se encienden uno tras otro al aparecer */
+.js .flow span {
+  opacity: 0;
+  translate: 0 14px;
+  transition: opacity 0.6s var(--ease), translate 0.6s var(--ease);
+}
+
+.js .flow.is-visible span {
+  opacity: 1;
+  translate: none;
+}
+
+.js .flow span:nth-child(2) { transition-delay: 0.15s; }
+.js .flow span:nth-child(3) { transition-delay: 0.3s; }
+.js .flow span:nth-child(4) { transition-delay: 0.45s; }
+.js .flow span:nth-child(5) { transition-delay: 0.6s; }
+
+/* --- Cuatro frentes --------------------------------------------------------- */
+
+.fronts {
+  display: grid;
+  gap: var(--sp-5);
+  counter-reset: front;
+}
+
+.front {
+  --tone: var(--c-blue);
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+  padding: var(--sp-6);
+  background: #fff;
+  border-top: 4px solid var(--tone);
+  border-radius: 0 0 var(--radius) var(--radius);
+  counter-increment: front;
+}
+
+.front h3::before {
+  content: counter(front, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.f-2 { --tone: var(--c-green-text); }
+.f-3 { --tone: var(--c-purple); }
+.f-4 { --tone: var(--c-sky); }
+
+.js .front[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease) calc(var(--i, 0) * 110ms),
+    transform 0.7s var(--ease) calc(var(--i, 0) * 110ms),
+    translate 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .front:hover {
+    translate: 0 -6px;
+    box-shadow: 0 22px 40px -24px rgba(15, 29, 38, 0.35);
+  }
+}
+
+@media (min-width: 900px) {
+  .fronts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- Servicios --------------------------------------------------------------- */
+
+.services-table td:nth-child(2) {
+  width: auto;
+  font-family: var(--ff-serif);
+  font-size: var(--fs-read);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--c-text);
+}
+
+.services-table tbody th {
+  width: 22%;
+}
+
+.services-after {
+  display: grid;
+  gap: var(--sp-6);
+  margin-top: var(--sp-7);
+}
+
+.services-after__fronts {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--c-ink);
+}
+
+.signals {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-6);
+  background: var(--c-surface-2);
+  border-left: 4px solid var(--c-star);
+  border-radius: 0 var(--radius-l) var(--radius-l) 0;
+}
+
+.signals__lead {
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--c-ink);
+}
+
+@media (min-width: 1000px) {
+  .services-after {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--sp-8);
+  }
+}
+
+/* --- Coaching ----------------------------------------------------------------- */
+
+.coaching {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.coaching__item {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+@media (min-width: 1000px) {
+  .coaching {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--sp-6) var(--sp-8);
+  }
+
+  .coaching__photo {
+    grid-row: span 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-5));
+  }
+}
+
+/* --- Diagnóstico: seis pasos (oscuro) ---------------------------------------- */
+
+.steps {
+  position: relative;
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  padding-left: 3.6rem;
+  font-family: var(--ff-serif);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  counter-increment: step;
+}
+
+.step strong {
+  font-family: var(--ff-sans);
+  color: #fff;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.7rem;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-base);
+  font-weight: 800;
+  color: var(--c-navy);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 52'%3E%3Cpath d='M23 1.5 44.5 13.75v24.5L23 50.5 1.5 38.25v-24.5Z' fill='%2345a933'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.step:last-child::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 52'%3E%3Cpath d='M23 1.5 44.5 13.75v24.5L23 50.5 1.5 38.25v-24.5Z' fill='%23f4fa20'/%3E%3C/svg%3E");
+}
+
+.steps::before { /* línea que une los pasos */
+  content: '';
+  position: absolute;
+  left: 1.2rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 2px;
+  background: var(--c-line-dark);
+}
+
+@media (min-width: 1000px) {
+  .steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--sp-5);
+  }
+
+  .step {
+    padding: 3.6rem 0 0;
+  }
+
+  .steps::before {
+    left: 1.2rem;
+    right: 1.2rem;
+    top: 1.15rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+
+  .js .steps::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.6s var(--ease) 0.3s;
+  }
+
+  .js .steps:has(.step.is-visible)::before {
+    transform: scaleX(1);
+  }
+}
+
+/* --- Con quién trabaja ---------------------------------------------------------- */
+
+.prose .clients {
+  padding-left: var(--sp-5);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--c-ink);
+  border-left: 4px solid var(--c-green);
+}
+
+/* --- Reducir movimiento --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .flow span {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .js .steps::before {
+    transform: none;
+    transition: none;
+  }
+}

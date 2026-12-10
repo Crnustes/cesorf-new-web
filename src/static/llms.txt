@@ -8,12 +8,13 @@ INN, la Escuela de Innovación Cesoft Colombia, opera desde 2004 (22 años). Ha 
 
 - [Escuela de Innovación (inicio)](https://cesoft.co/): qué es la Escuela, modalidades PersoNNa y LiveOnLine, formatos y duración, gestión del cambio (MTCi©), metodologías maestras (MAe©, MTCi©, KMi evolution©, mIGI©), puertas de entrada, propuesta de valor y preguntas frecuentes.
 
+- [Metodologías y modelos](https://cesoft.co/metodologias/): los dos modelos conceptuales (KMi©, MTCi©), las dos metodologías maestras (MAe©, mIGI©), las doce metodologías particulares (TiE©, Café de CoCreación, Creación Sinéctica©, PMC©, OSC©, PiRS©, entre otras), qué es innovación abierta, los libros de la Escuela y qué son las habilidades blandas.
+- [Consultoría estratégica](https://cesoft.co/consultoria/): qué es la consultoría estratégica para Cesoft, innovación empresarial y su gestión, los cuatro frentes de consultoría, servicios de consultoría, investigación y coaching, coaching empresarial, diagnóstico organizacional y con quién trabaja Cesoft.
+
 ## Próximamente
 
 - [Talleres EmoActivo](https://cesoft.co/talleres-emoactivos/)
-- [Metodologías](https://cesoft.co/metodologias/)
 - [Productos: Programa NEO© y PiRS©](https://cesoft.co/productos/)
 - [Gestión del conocimiento: KMi evolution©](https://cesoft.co/gestion-conocimiento/)
-- [Consultoría, Investigación y Coaching](https://cesoft.co/consultoria/)
 - [Nosotros](https://cesoft.co/nosotros/)
 - [Contacto](https://cesoft.co/contacto/)

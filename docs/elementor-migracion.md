@@ -41,5 +41,5 @@ Cada `<section>` del HTML = un Contenedor raíz con su ID (ancla) y su fondo (`s
 | Red INN (`field.js` + `data-field="light|dark|blue"`) | Widget HTML con un `<canvas>` o un snippet global (WPCode) que carga `field.js` y lo aplica a los contenedores con el atributo `data-field` (Avanzado → Atributos) |
 | `data-reveal` y la cascada (`--i`) | Animación de entrada «Fade In Up», con un retraso creciente de 110 ms por elemento |
 | Conteo de cifras (`data-count`) | Widget Contador nativo (de 0 al valor, con separador de miles «.») |
-| Resaltador que se pinta (`.hl`), hexágono que se dibuja, barra del webinar | CSS personalizado de la página (copiar de `motion.css` y del bloque «Movimiento del Home» de `home.css`) |
+| Resaltador que se pinta (`.hl`), hexágono que se dibuja, barra del webinar | CSS personalizado de la página (copiar de `motion.css` y del bloque «Movimiento del Home» de `sections.css`) |
 | Reducir movimiento | Ya está incluido en el CSS y en `field.js`; no requiere configuración |

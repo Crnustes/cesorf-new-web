@@ -14,7 +14,7 @@ const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 
 function navItems(currentPath, { includeCta }) {
   return site.pages
-    .filter((p) => includeCta || !p.cta)
+    .filter((p) => p.nav && (includeCta || !p.cta))
     .map((p) => {
       const current = p.path === currentPath ? ' aria-current="page"' : '';
       return `<li><a href="${p.path}"${current}>${escapeHtml(p.nav)}</a></li>`;
@@ -72,13 +72,13 @@ async function build() {
     const tpl = srcFile && existsSync(srcFile) ? await read(srcFile) : pendingTpl;
     const out = join(DIST, page.path, 'index.html');
     await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, await render(tpl, page));
+    await writeFile(out, await render(tpl, { ...page, label: page.label ?? page.nav }));
   }
 
   // Sitemap (solo páginas aprobadas)
   const urls = site.pages
     .filter((p) => p.status === 'aprobado')
-    .map((p) => `  <url>\n    <loc>${site.url}${p.path}</loc>\n    <lastmod>${site.lastmod}</lastmod>\n    <priority>${p.priority}</priority>\n  </url>`)
+    .map((p) => `  <url>\n    <loc>${site.url}${p.path}</loc>\n    <lastmod>${p.lastmod ?? site.lastmod}</lastmod>\n    <priority>${p.priority}</priority>\n  </url>`)
     .join('\n');
   await writeFile(
     join(DIST, 'sitemap.xml'),

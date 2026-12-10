@@ -18,7 +18,7 @@ Prototipo estático → aprobación del cliente → migración a WordPress + Ele
 ## Arquitectura
 - `site.config.mjs` — mapa de páginas (fuente: `docs/mapa-navegacion-v7.md` §2). Una página con `status: 'pendiente'` genera un placeholder `noindex`.
 - `src/pages/*.html` — una página por archivo. `<!-- @include x.html -->` para parciales; `<!-- @nav:main -->` / `<!-- @nav:footer -->` para menús.
-- `src/assets/css/` — `tokens.css` (variables → globales de Elementor), `base`, `layout`, `components`, y un CSS por página (`home.css`).
+- `src/assets/css/` — `tokens.css` (variables → globales de Elementor), `base`, `layout`, `components`, `motion`, `sections` (secciones compartidas por todas las landings) y un CSS por página (`metodologias.css`, `consultoria.css`).
 - Sin frameworks ni dependencias. HTML semántico, BEM ligero, sin selectores anidados profundos (para que cada clase mapee a una Clase global de Elementor).
 
 ## SEO / GEO por página

@@ -26,7 +26,7 @@ site.config.mjs      Las 8 landings, su estado y orden del CSS
 src/pages/           Una página HTML por landing
 src/partials/        head, header, footer
 src/templates/       Placeholder para páginas sin copy (noindex)
-src/assets/css/      tokens → base → layout → components → motion → <página>
+src/assets/css/      tokens → base → layout → components → motion → sections → <página>
 src/assets/js/       main.js (menú, progreso, aparición, cifras) · field.js (red INN animada)
 src/assets/img/      brand/ (logos optimizados) · editorial/ (WebP) · fotos/ (pendientes)
 src/static/          robots.txt, llms.txt, favicon
@@ -41,9 +41,9 @@ entregables/         Capturas y PDF para aprobación del cliente
 | --- | --- | --- |
 | / | Maquetada, en revisión (2.ª ronda) | home.rev10 |
 | /talleres-emoactivos/ | Pendiente de copy | — |
-| /metodologias/ | Copy recibido, por maquetar | metodologias.aprobado |
+| /metodologias/ | Maquetada, en revisión | metodologias.aprobado |
 | /productos/ | Pendiente de copy | — |
 | /gestion-conocimiento/ | Pendiente de copy | — |
-| /consultoria/ | Copy recibido, por maquetar | consultoria.v5 |
+| /consultoria/ | Maquetada, en revisión | consultoria.v5 |
 | /nosotros/ | Pendiente de copy | — |
 | /contacto/ | Pendiente de copy | — |
