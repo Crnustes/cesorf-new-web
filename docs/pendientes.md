@@ -75,3 +75,13 @@ Originales `.docx` en `content/copy/originales/`; convertidos con `scripts/docx-
 | Heros | Ilustraciones animadas sin texto: anillo de 80 minutos, panal de 32 celdas, red de ideas (PiRS©), doble circuito (KMi©) |
 
 Estado de estas seis páginas en `site.config.mjs`: `revision` (noindex y fuera del sitemap). Al aprobarse, pasar a `aprobado` y actualizar `llms.txt`.
+
+### Fotos del cliente en uso (Drive «Imágenes», 2026-12-18)
+Generadas con IA por el cliente; se usan porque es lo que entregó. Originales en `content/media/fotos/*-cliente.png`.
+| Espacio | Archivo del Drive |
+| --- | --- |
+| Consultoría · hero | Designer-(3).png (muestra el logo del Taller TiE en un documento) |
+| Consultoría · coaching | Designer2.png |
+| Unidades · ¿Qué es una unidad? | watermarked_img_18187612062098376336.png (solo 625 px: se ve suave en pantallas retina; el nombre indica marca de agua, no se ve ninguna) |
+| Productos · innovación colectiva | Designer-(5).png |
+| Gestión del conocimiento · ¿Qué es? | Designer-(11).png |
