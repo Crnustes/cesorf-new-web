@@ -56,3 +56,11 @@ Cada `<section>` del HTML = un Contenedor raíz con su ID (ancla) y su fondo (`s
 | Conteo de cifras (`data-count`) | Widget Contador nativo (de 0 al valor, con separador de miles «.») |
 | Resaltador que se pinta (`.hl`), hexágono que se dibuja, barra del webinar | CSS personalizado de la página (copiar de `motion.css` y del bloque «Movimiento del Home» de `sections.css`) |
 | Reducir movimiento | Ya está incluido en el CSS y en `field.js`; no requiere configuración |
+
+## Montaje realizado (2026-12-18)
+- Tema `cesoft-child` activo en cesoft.co. Cada página usa la plantilla **«Cesoft — página del prototipo»** (`page-templates/cesoft.php`), que muestra `paginas/<slug>.html` desde el propio tema (portada: `inicio.html`). En WordPress solo hay que crear la página con su slug y esa plantilla.
+- En esas páginas el tema anula el Theme Builder de Elementor Pro (cabecera, pie, «Página individual»), quita sus estilos y scripts y oculta sus popups.
+- Títulos y descripciones: filtros de SEOPress desde `paginas/paginas.json`. Páginas con estado `revision`: `noindex`.
+- Google Ads `AW-18380240518` (antes lo ponía Google for WooCommerce) va en el `<head>` para visitantes no logueados.
+- Páginas: portada = «Home» (1815) y «Contacto» (4370) reutilizadas (su contenido viejo sigue guardado); las otras 7 creadas nuevas.
+- Para actualizar: `npm run build:elementor` → Apariencia → Temas → Añadir → Subir `cesoft-child.zip` → «Reemplazar el instalado con el subido».

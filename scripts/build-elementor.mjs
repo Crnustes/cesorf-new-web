@@ -15,6 +15,9 @@ const OUT = join(root, 'elementor');
 const THEME = 'cesoft-child';
 const THEME_DIR = join(OUT, THEME);
 const THEME_URL = `/wp-content/themes/${THEME}`;
+// Etiqueta de Google Ads que insertaba Google for WooCommerce en el sitio anterior (se conserva).
+const GOOGLE_ADS = 'AW-18380240518';
+const pageKey = (p) => (p.path === '/' ? 'inicio' : p.path.replaceAll('/', ''));
 
 const read = (p) => readFile(p, 'utf8');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -122,6 +125,92 @@ add_filter( 'wp_resource_hints', function ( $urls, $relation ) {
 }, 10, 2 );
 
 /**
+ * Google Ads (${GOOGLE_ADS}), conservado del sitio anterior.
+ */
+add_action( 'wp_head', function () {
+	if ( cesoft_in_editor() || is_user_logged_in() ) {
+		return;
+	}
+	?>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GOOGLE_ADS}');</script>
+	<?php
+}, 5 );
+
+/**
+ * Páginas del prototipo: plantilla «Cesoft — página del prototipo» (page-templates/cesoft.php).
+ * El contenido vive en el tema (paginas/*.html); en WordPress basta con crear la página con su slug.
+ */
+function cesoft_pagina() {
+	static $data = null;
+	if ( null === $data ) {
+		$data = json_decode( file_get_contents( get_stylesheet_directory() . '/paginas/paginas.json' ), true );
+	}
+	if ( ! is_page() || 'page-templates/cesoft.php' !== get_page_template_slug() ) {
+		return null;
+	}
+	$key = is_front_page() ? 'inicio' : get_post_field( 'post_name', get_queried_object_id() );
+	return $data[ $key ] ?? null;
+}
+
+add_filter( 'seopress_titles_title', function ( $title ) {
+	$p = cesoft_pagina();
+	return $p ? $p['title'] : $title;
+} );
+add_filter( 'seopress_titles_desc', function ( $desc ) {
+	$p = cesoft_pagina();
+	return $p ? $p['description'] : $desc;
+} );
+add_filter( 'pre_get_document_title', function ( $title ) {
+	$p = cesoft_pagina();
+	return $p ? $p['title'] : $title;
+}, 20 );
+
+/**
+ * En las páginas del prototipo manda el tema: ni el Theme Builder de Elementor Pro
+ * (cabecera, pie, «Página individual») ni sus estilos se aplican.
+ */
+add_filter( 'template_include', function ( $template ) {
+	return cesoft_pagina() ? get_stylesheet_directory() . '/page-templates/cesoft.php' : $template;
+}, 9999 );
+
+function cesoft_quitar_elementor() {
+	if ( ! cesoft_pagina() ) {
+		return;
+	}
+	foreach ( array( wp_styles(), wp_scripts() ) as $deps ) {
+		foreach ( $deps->queue as $handle ) {
+			if ( preg_match( '/^(elementor|e-|widget-|base-|global-|local-|font-awesome|swiper|eael|ha-)/', $handle ) ) {
+				$deps === wp_styles() ? wp_dequeue_style( $handle ) : wp_dequeue_script( $handle );
+			}
+		}
+	}
+}
+add_action( 'wp_enqueue_scripts', 'cesoft_quitar_elementor', 9999 );
+add_action( 'wp_footer', 'cesoft_quitar_elementor', 1 );
+add_action( 'wp_print_footer_scripts', 'cesoft_quitar_elementor', 1 );
+
+/** Popups del sitio anterior (Elementor Pro): no aparecen en las páginas del prototipo. */
+add_action( 'wp_head', function () {
+	if ( cesoft_pagina() ) {
+		echo '<style>[data-elementor-type="popup"],.elementor-location-popup{display:none!important}</style>' . "\n";
+	}
+}, 99 );
+
+add_filter( 'body_class', function ( $classes ) {
+	return cesoft_pagina() ? array_values( array_filter( $classes, fn( $c ) => 0 !== strpos( $c, 'elementor' ) ) ) : $classes;
+}, 99 );
+
+/** Copy sin aprobar: no se indexa. */
+add_filter( 'wp_robots', function ( $robots ) {
+	$p = cesoft_pagina();
+	if ( $p && empty( $p['index'] ) ) {
+		$robots = array( 'noindex' => true, 'nofollow' => true );
+	}
+	return $robots;
+}, 99 );
+
+/**
  * aria-current="page" en el menú para la página visitada.
  */
 function cesoft_current( $path ) {
@@ -147,7 +236,7 @@ const headerPhp = (header) => `<?php
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) : ?>
+<?php if ( cesoft_pagina() || ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) : ?>
 ${header.trimEnd()}
 <?php endif; ?>
 `;
@@ -157,7 +246,7 @@ const footerPhp = (footer) => `<?php
  * Pie del prototipo (src/partials/footer.html). Generado: no editar a mano.
  */
 ?>
-<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'footer' ) ) : ?>
+<?php if ( cesoft_pagina() || ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'footer' ) ) : ?>
 ${footer.trimEnd()}
 <?php endif; ?>
 <?php wp_footer(); ?>
@@ -237,7 +326,7 @@ async function buildElementor() {
   await mkdir(join(OUT, 'paginas'), { recursive: true });
   await mkdir(join(OUT, 'raiz'), { recursive: true });
 
-  const pages = site.pages.filter((p) => p.status === 'aprobado');
+  const pages = site.pages.filter((p) => p.status !== 'pendiente');
   const parts = await Promise.all(pages.map(async (p) => ({ page: p, ...pageParts(await read(join(DIST, p.path, 'index.html'))) })));
 
   // Child theme
@@ -250,6 +339,35 @@ async function buildElementor() {
   await cp(join(DIST, 'assets', 'js'), join(THEME_DIR, 'assets', 'js'), { recursive: true });
   await cp(join(DIST, 'assets', 'img'), join(THEME_DIR, 'assets', 'img'), { recursive: true });
   await cp(join(DIST, 'apple-touch-icon.png'), join(THEME_DIR, 'screenshot.png'));
+  // Páginas dentro del tema + plantilla
+  await mkdir(join(THEME_DIR, 'paginas'), { recursive: true });
+  await mkdir(join(THEME_DIR, 'page-templates'), { recursive: true });
+  const index = {};
+  for (const { page, title, description, jsonLd, main } of parts) {
+    const k = pageKey(page);
+    index[k] = { title, description, path: page.path, index: page.status === 'aprobado' };
+    await writeFile(join(THEME_DIR, 'paginas', k + '.html'), [
+      ...jsonLd.map((s) => s.replaceAll('https://cesoft.co/assets/', `https://cesoft.co${THEME_URL}/assets/`)),
+      rewriteAssets(main, `${THEME_URL}/assets/`),
+      '',
+    ].join('\n'));
+  }
+  await writeFile(join(THEME_DIR, 'paginas', 'paginas.json'), JSON.stringify(index, null, 2));
+  await writeFile(join(THEME_DIR, 'page-templates', 'cesoft.php'), `<?php
+/**
+ * Template Name: Cesoft — página del prototipo
+ * Muestra paginas/<slug>.html (o inicio.html en la portada). Generado: no editar a mano.
+ */
+get_header();
+$p    = cesoft_pagina();
+$file = get_stylesheet_directory() . '/paginas/' . ( is_front_page() ? 'inicio' : get_post_field( 'post_name', get_queried_object_id() ) ) . '.html';
+if ( $p && is_readable( $file ) ) {
+	echo file_get_contents( $file ); // phpcs:ignore WordPress.Security.EscapeOutput -- HTML del prototipo verificado
+} else {
+	echo '<main id="contenido" class="section"><div class="container"><p>Contenido no encontrado para esta página.</p></div></main>';
+}
+get_footer();
+`);
   await zipDir(THEME_DIR, join(OUT, `${THEME}.zip`));
 
   // Páginas: JSON-LD + <main>, con las URL de imágenes apuntando al child theme
