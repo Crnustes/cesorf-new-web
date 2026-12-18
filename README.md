@@ -49,10 +49,11 @@ entregables/         Capturas y PDF para aprobación del cliente
 | Ruta | Estado | Copy |
 | --- | --- | --- |
 | / | Maquetada, en revisión (2.ª ronda) | home.rev10 |
-| /talleres-emoactivos/ | Pendiente de copy | — |
+| /talleres-emoactivos/ | Maquetada, copy sin aprobar (noindex) | webinars-emoactivos.v1 |
 | /metodologias/ | Maquetada, en revisión | metodologias.aprobado |
-| /productos/ | Pendiente de copy | — |
-| /gestion-conocimiento/ | Pendiente de copy | — |
+| /productos/ | Maquetada, copy sin aprobar (noindex) | productos.v1 |
+| /gestion-conocimiento/ | Maquetada, copy sin aprobar (noindex) | gestion-conocimiento.v2 |
 | /consultoria/ | Maquetada, en revisión | consultoria.v5 |
-| /nosotros/ | Pendiente de copy | — |
-| /contacto/ | Pendiente de copy | — |
+| /nosotros/ | Maquetada, copy sin aprobar (noindex) | nosotros.v1 |
+| /contacto/ | Maquetada, copy sin aprobar (noindex) | contacto.v1 |
+| /unidades-de-aprendizaje/ | Maquetada, copy sin aprobar (noindex) | unidades-de-aprendizaje.v1 |

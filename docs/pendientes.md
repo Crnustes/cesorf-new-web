@@ -7,7 +7,7 @@
 | Índice del Home | «En esta página» (los títulos del índice son los H2 literales del copy) |
 | Escala del webinar | 0′ · 45′ · 65′ · 75′ · 80′ (decorativa, derivada de las duraciones del copy) |
 | Pie de página | «Contacto», «Sitio», «Legal», «Cali · Bogotá · Medellín», «Política de privacidad», «Declaración de accesibilidad», «© 2026 Cesoft Colombia», «INN · Escuela de Innovación Cesoft Colombia» |
-| Pie: contacto | WhatsApp +57 300 545 3177 · asistente@cesoft.co (tomados del sitio vigente cesoft.co) |
+| Pie: contacto | WhatsApp +57 300 545 3177 · inn@cesoft.co (según los copys del 17-dic-2026; antes asistente@cesoft.co) |
 | Accesibilidad | «Saltar al contenido», «Menú» |
 | Alt logo (header y pie) | «INN, Escuela de Innovación Cesoft Colombia» |
 | Alt foto hero | «Grupo de personas dibujando flechas y diagramas sobre un pliego de papel durante un taller» |
@@ -27,7 +27,7 @@
 - `marca/inn-simbolo.png` y `marca/sello-22-anos.png` — tomados de cesoft.co
 - `fotos/01-hero-taller-personna-gemini.jpg` — foto del hero **generada con Gemini** (provisional). Reemplazar por foto real de un taller PersoNNa cuando exista (ver A4)
 - `fotos/02-personna-presencial-gemini.jpg` — **generada con Gemini** (provisional). Reemplazar por foto real (ver A4)
-- Foto LiveOnLine entregada por el cliente el 2026-11-27 (reemplaza a la de Gemini), recortada para quitar un logo de terceros. **El original ya no está en `content/media/fotos/`**: solo queda la versión web (`src/assets/img/fotos/03-liveonline-virtual-1260.webp`). Pedir de nuevo el original y confirmar la licencia de uso
+- `fotos/03-liveonline-cliente.jpg` — foto de LiveOnLine entregada por el cliente (original recuperado del Drive el 2026-12-17). Por el nombre del archivo viene de Unsplash (headway-5QgIuuBxKwM). La versión web está recortada para quitar un logo de terceros
 - `editorial/libros-fredy-trujillo.png` — composición de portadas tomada de cesoft.co
 
 Listado completo de imágenes necesarias: `imagenes-prompts.md`.
@@ -50,3 +50,28 @@ Listado completo de imágenes necesarias: `imagenes-prompts.md`.
 4. **Logos asignados por deducción:** el logo de Storytelling se usó para «Así es la historia©» y el de Blue Soft para «STPV©» (que usa el software Blue Soft©). Confirmar. Creación Sinéctica©, Design Feelin' Café©, WCC©, VER© y Programa NEO© no tienen logo en el material recibido.
 5. **Portadas de Innovación Sustentable:** llegaron dos (amarilla y la del pájaro, «tapa dura»). ¿Cuál es el Vol. 1 y cuál el Vol. 2? También llegó una segunda versión de EGE Gerencia esencial por WhatsApp; se usó la otra. ¿Cuál es la definitiva?
 6. **Libros:** el texto dice «Marketing Estratégico» en proceso editorial con la Universidad del Valle, y en la ficha aparece el año 2025. Confirmar que es correcto.
+
+## Copys del 17-dic-2026 (6 páginas, v1/v2, sin marca de aprobado)
+
+Originales `.docx` en `content/copy/originales/`; convertidos con `scripts/docx-a-md.py`, que comprueba que el texto sea idéntico.
+
+### Para consultar con el cliente / copywriter (sin tocar el copy)
+1. **Desarrollos registrados:** Nosotros desglosa 23 = 2 modelos + 2 maestras + 12 particulares + 2 formas de participación + 5 libros. Es decir, los libros ya están incluidos. Home y Consultoría dicen 28.
+2. **Unidades de aprendizaje:** los copys nuevos dicen 32; el Home dice 34 (cambio pedido por el cliente el 27-nov).
+3. **Correo:** los copys nuevos usan inn@cesoft.co y el pie ya se cambió a ese. El sitio anterior usaba asistente@cesoft.co: confirmar que inn@ está activo.
+4. **Programa NEO©:** Productos dice que los módulos «se contratan como recorrido completo» y también que «se pueden contratar por separado».
+5. **TiE©:** Unidades dice «14 a 18 horas»; en el Home el cliente pidió «14/18» y Metodologías dice «14 o 18».
+6. **/talleres-emoactivos/:** el copy recibido trata solo del webinar gratuito, pero el menú dice «Talleres EmoActivo». Confirmar el nombre del menú.
+7. **Libros:** Unidades dice «5 libros académicos publicados»; Nosotros aclara que cuatro circulan y el quinto está en proceso editorial.
+8. **Lista de espera:** el formulario necesita definir a qué correo o sistema llegan los datos, y la política de privacidad publicada.
+9. **Páginas legales:** /politicaprivacidad/ y /accessibility-statement/ están enlazadas en el pie (y en el formulario), pero no hay contenido entregado.
+
+### Textos de interfaz nuevos (requieren aprobación)
+| Dónde | Texto |
+| --- | --- |
+| Formulario de lista de espera | Aviso de prototipo: «Vista previa: este formulario todavía no envía datos.» (se quita al conectar el formulario) |
+| Nosotros: equipo | Iniciales de cada persona dentro de un hexágono, hasta tener fotos |
+| Pie de página | Se agregó «Unidades de aprendizaje» |
+| Heros | Ilustraciones animadas sin texto: anillo de 80 minutos, panal de 32 celdas, red de ideas (PiRS©), doble circuito (KMi©) |
+
+Estado de estas seis páginas en `site.config.mjs`: `revision` (noindex y fuera del sitemap). Al aprobarse, pasar a `aprobado` y actualizar `llms.txt`.

@@ -43,6 +43,14 @@
     update();
   }
 
+  // --- Formularios sin destino definido: se valida, pero no se envía nada -
+  document.querySelectorAll('form[data-prototype]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.querySelector('[role="status"]').hidden = false;
+    });
+  });
+
   // --- Aparición al hacer scroll ---------------------------------------
   const items = document.querySelectorAll('[data-reveal]');
 

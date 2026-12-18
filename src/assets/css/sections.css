@@ -1029,3 +1029,17 @@
   color: #fff;
   background-image: linear-gradient(transparent 86%, var(--c-green) 86%);
 }
+
+/* Enlaces de texto sobre fondos oscuros (contraste AA) */
+.section--dark p a,
+.section--dark li a,
+.cta .read a {
+  color: #fff;
+  text-decoration-color: var(--c-green);
+}
+
+.section--dark p a:hover,
+.section--dark li a:hover,
+.cta .read a:hover {
+  color: var(--c-star);
+}

@@ -16,10 +16,10 @@ const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 
 function navItems(currentPath, { includeCta }) {
   return site.pages
-    .filter((p) => p.nav && (includeCta || !p.cta))
+    .filter((p) => (p.nav && (includeCta || !p.cta)) || (includeCta && p.footer))
     .map((p) => {
       const current = p.path === currentPath ? ' aria-current="page"' : '';
-      return `<li><a href="${p.path}"${current}>${escapeHtml(p.nav)}</a></li>`;
+      return `<li><a href="${p.path}"${current}>${escapeHtml(p.nav ?? p.label)}</a></li>`;
     })
     .join('\n');
 }
@@ -47,15 +47,19 @@ async function replaceAsync(str, re, fn) {
 
 // Prefija las rutas absolutas del sitio (/assets/…, /metodologias/) con BASE y marca la vista previa como noindex.
 // Las URL completas (https://cesoft.co/… del canonical y el JSON-LD) no se tocan.
-function withBase(html) {
-  if (!BASE) return html;
+function withBase(html, page) {
+  if (!BASE) return page.status === 'aprobado' ? html : noindex(html);
   html = html
     .replace(/\b(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`)
     .replace(/\bsrcset="([^"]*)"/g, (_, set) => `srcset="${set.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`)}"`);
-  const noindex = '<meta name="robots" content="noindex, nofollow">';
+  return noindex(html);
+}
+
+function noindex(html) {
+  const tag = '<meta name="robots" content="noindex, nofollow">';
   return /<meta\s+name="robots"[^>]*>/i.test(html)
-    ? html.replace(/<meta\s+name="robots"[^>]*>/gi, noindex)
-    : html.replace(/<head>/i, `<head>\n    ${noindex}`);
+    ? html.replace(/<meta\s+name="robots"[^>]*>/gi, tag)
+    : html.replace(/<head>/i, `<head>\n    ${tag}`);
 }
 
 function minifyCss(css) {
@@ -87,7 +91,7 @@ async function build() {
     const tpl = srcFile && existsSync(srcFile) ? await read(srcFile) : pendingTpl;
     const out = join(DIST, page.path, 'index.html');
     await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, withBase(await render(tpl, { ...page, label: page.label ?? page.nav })));
+    await writeFile(out, withBase(await render(tpl, { ...page, label: page.label ?? page.nav }), page));
   }
 
   // Sitemap (solo páginas aprobadas)

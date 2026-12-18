@@ -2,7 +2,7 @@
 // Uso: npm run capture  (requiere el servidor local en :4321 y Google Chrome instalado)
 // Opcional: node scripts/capture.mjs /ruta/ nombre
 import { spawn } from 'node:child_process';
-import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdir, readdir, writeFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -75,12 +75,23 @@ async function load(width, height, mobile, scale) {
 
 async function shot(file, width, mobile, scale) {
   const h = await load(width, 900, mobile, scale);
-  const { data } = await send('Page.captureScreenshot', {
-    format: 'png', captureBeyondViewport: true,
-    clip: { x: 0, y: 0, width, height: h, scale: 1 },
-  });
-  await writeFile(join(OUT, file), Buffer.from(data, 'base64'));
-  console.log(`  ${file}  ${width}×${h}`);
+  // Chrome repite la imagen a partir de 16384 px reales: las páginas largas se parten en tramos (-1, -2, …)
+  const max = Math.floor(16000 / scale);
+  const parts = Math.ceil(h / max);
+  const step = Math.ceil(h / parts);
+  for (const old of await readdir(OUT)) {
+    if (old === file || old.match(/^(.+)-\d+\.png$/)?.[1] === file.replace('.png', '')) await rm(join(OUT, old));
+  }
+  for (let i = 0; i < parts; i++) {
+    const height = Math.min(step, h - i * step);
+    const { data } = await send('Page.captureScreenshot', {
+      format: 'png', captureBeyondViewport: true,
+      clip: { x: 0, y: i * step, width, height, scale: 1 },
+    });
+    const name = parts > 1 ? file.replace('.png', `-${i + 1}.png`) : file;
+    await writeFile(join(OUT, name), Buffer.from(data, 'base64'));
+    console.log(`  ${name}  ${width}×${height}`);
+  }
 }
 
 await mkdir(OUT, { recursive: true });

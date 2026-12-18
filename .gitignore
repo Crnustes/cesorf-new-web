@@ -5,3 +5,6 @@ elementor/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Word originales del cliente (traen notas internas): solo en local
+content/copy/originales/

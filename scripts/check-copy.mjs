@@ -10,7 +10,7 @@ import site from '../site.config.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Etiquetas estructurales del documento de copy: no son texto visible.
-const LABEL_PREFIXES = ['Title:', 'Meta description:', 'Eyebrow:', 'H1:', 'Subheadline:', 'CTA principal:', 'Microcopy:', 'CTA secundario:'];
+const LABEL_PREFIXES = ['Title:', 'Meta description:', 'Eyebrow:', 'H1:', 'Subheadline:', 'CTA principal:', 'Microcopy:', 'CTA secundario:', 'Botón:', 'Microcopy legal:'];
 const SKIP_LINES = new Set(['META', 'HERO', 'Franja de credibilidad', '---']);
 
 const norm = (s) => s.normalize('NFC').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
@@ -23,11 +23,13 @@ function cleanMd(s) {
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // enlaces → texto
     .replace(/\*\*|\*|__/g, '') // énfasis
     .replace(/^#{1,6}\s*/, '') // encabezados
-    .replace(/^\s*(?:[*-]|\d+\.)\s+/, ''); // viñetas
+    .replace(/^\s*(?:[*—-]|\d+\.)\s+/, ''); // viñetas
 }
 
 function copySegments(md, skip = []) {
   const segments = [];
+  // Copys en Word: la portada y el índice del documento (todo lo anterior a META) no van en la página
+  if (/^# Contenido$/m.test(md)) md = md.slice(md.indexOf('## META'));
   for (const raw of md.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || /^\|\s*:?-{2,}/.test(line)) continue;
@@ -36,7 +38,7 @@ function copySegments(md, skip = []) {
       let text = norm(cleanMd(cell.trim()));
       for (const label of LABEL_PREFIXES) if (text.startsWith(label)) text = norm(text.slice(label.length));
       // skip: líneas de metadatos del documento de copy (encabezado de versión, firma), definidas por página
-      if (text && !SKIP_LINES.has(text) && !skip.some((s) => text.startsWith(s))) segments.push(text);
+      if (text && !SKIP_LINES.has(text) && !skip.some((s) => text.startsWith(s))) segments.push(...text.split(' · '));
     }
   }
   return segments;
@@ -72,7 +74,7 @@ function htmlTexts(html) {
 }
 
 let failures = 0;
-for (const page of site.pages.filter((p) => p.copy && p.status === 'aprobado')) {
+for (const page of site.pages.filter((p) => p.copy && p.status !== 'pendiente')) {
   const md = await readFile(join(root, page.copy), 'utf8');
   const html = await readFile(join(root, 'dist', page.path, 'index.html'), 'utf8');
   const segments = copySegments(md, page.copySkip);
@@ -80,7 +82,7 @@ for (const page of site.pages.filter((p) => p.copy && p.status === 'aprobado')) 
   const copyText = norm(segments.join(' '));
 
   const missing = segments.filter((s) => !haystack.includes(s));
-  const invented = [...new Set(blocks)].filter((b) => !copyText.includes(b));
+  const invented = [...new Set(blocks)].filter((b) => !copyText.includes(b.replaceAll(' · ', ' ')));
 
   console.log(`\n${page.path}  (${page.copy})`);
   console.log(`  ${segments.length - missing.length}/${segments.length} fragmentos del copy presentes`);
