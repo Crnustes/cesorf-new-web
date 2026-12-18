@@ -201,6 +201,13 @@ add_filter( 'body_class', function ( $classes ) {
 	return cesoft_pagina() ? array_values( array_filter( $classes, fn( $c ) => 0 !== strpos( $c, 'elementor' ) ) ) : $classes;
 }, 99 );
 
+/** El JSON-LD de cada página ya trae Organization y WebSite: SEOPress no duplica los suyos. */
+foreach ( array( 'seopress_schemas_website_html', 'seopress_schemas_organization_html' ) as $cesoft_hook ) {
+	add_filter( $cesoft_hook, function ( $html ) {
+		return cesoft_pagina() ? '' : $html;
+	}, 99 );
+}
+
 /** Copy sin aprobar: no se indexa. */
 add_filter( 'wp_robots', function ( $robots ) {
 	$p = cesoft_pagina();
