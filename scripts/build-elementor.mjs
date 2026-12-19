@@ -190,6 +190,75 @@ add_action( 'wp_enqueue_scripts', 'cesoft_quitar_elementor', 9999 );
 add_action( 'wp_footer', 'cesoft_quitar_elementor', 1 );
 add_action( 'wp_print_footer_scripts', 'cesoft_quitar_elementor', 1 );
 
+/**
+ * Lista de espera (/talleres-emoactivos/): los datos llegan por correo a inn@cesoft.co.
+ * El formulario del prototipo se conecta aquí; mensajes de confirmación registrados en docs/pendientes.md.
+ */
+define( 'CESOFT_LISTA_DESTINO', 'inn@cesoft.co' );
+
+function cesoft_formularios( $html ) {
+	if ( false === strpos( $html, 'data-prototype' ) ) {
+		return $html;
+	}
+	$campos = '<input type="hidden" name="action" value="cesoft_lista_espera">'
+		. '<input type="hidden" name="cesoft_t" value="' . time() . '">'
+		. '<div class="form__trap" aria-hidden="true" style="position:absolute;left:-9999px"><label>Sitio web <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>';
+	$html = preg_replace( '/<form class="form" method="post" data-prototype([^>]*)>/', '<form class="form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"$1>' . $campos, $html );
+
+	$estado = isset( $_GET['lista'] ) ? sanitize_key( wp_unslash( $_GET['lista'] ) ) : '';
+	$mensajes = array(
+		'ok'    => 'Gracias. Recibimos sus datos: le escribiremos cuando abra la próxima edición.',
+		'error' => 'No pudimos enviar sus datos. Inténtelo de nuevo o escríbanos a inn@cesoft.co.',
+	);
+	$aviso = isset( $mensajes[ $estado ] ) ? '<p class="form__status form__status--' . $estado . '" role="status">' . esc_html( $mensajes[ $estado ] ) . '</p>' : '';
+	return preg_replace( '#<p class="form__status"[^>]*>.*?</p>#s', $aviso, $html );
+}
+
+function cesoft_lista_espera() {
+	$volver = home_url( '/talleres-emoactivos/' );
+	$campo  = function ( $k ) {
+		return isset( $_POST[ $k ] ) ? sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) : '';
+	};
+	$t      = (int) $campo( 'cesoft_t' );
+	$correo = sanitize_email( $campo( 'correo' ) );
+
+	// Robots: campo trampa lleno o envío en menos de 3 segundos. Se responde como si fuera correcto.
+	if ( '' !== $campo( 'sitio_web' ) || ( $t && time() - $t < 3 ) ) {
+		wp_safe_redirect( add_query_arg( 'lista', 'ok', $volver ) . '#lista-de-espera' );
+		exit;
+	}
+
+	$datos = array(
+		'Nombre y apellido'   => $campo( 'nombre' ),
+		'Correo electrónico'  => $correo,
+		'Empresa'             => $campo( 'empresa' ),
+		'Cargo'               => $campo( 'cargo' ),
+		'Teléfono o WhatsApp' => $campo( 'telefono' ),
+		'Ciudad'              => $campo( 'ciudad' ),
+	);
+	if ( ! is_email( $correo ) || in_array( '', $datos, true ) ) {
+		wp_safe_redirect( add_query_arg( 'lista', 'error', $volver ) . '#lista-de-espera' );
+		exit;
+	}
+
+	$cuerpo = "Nueva inscripción en la lista de espera del Webinar EmoActivo (cesoft.co/talleres-emoactivos/):" . PHP_EOL . PHP_EOL;
+	foreach ( $datos as $k => $v ) {
+		$cuerpo .= $k . ': ' . $v . PHP_EOL;
+	}
+	$cuerpo .= PHP_EOL . 'Fecha: ' . wp_date( 'Y-m-d H:i' ) . PHP_EOL;
+
+	$ok = wp_mail(
+		CESOFT_LISTA_DESTINO,
+		'Lista de espera Webinar EmoActivo: ' . $datos['Nombre y apellido'],
+		$cuerpo,
+		array( 'Reply-To: ' . $datos['Nombre y apellido'] . ' <' . $correo . '>' )
+	);
+	wp_safe_redirect( add_query_arg( 'lista', $ok ? 'ok' : 'error', $volver ) . '#lista-de-espera' );
+	exit;
+}
+add_action( 'admin_post_nopriv_cesoft_lista_espera', 'cesoft_lista_espera' );
+add_action( 'admin_post_cesoft_lista_espera', 'cesoft_lista_espera' );
+
 /** Popups del sitio anterior (Elementor Pro): no aparecen en las páginas del prototipo. */
 add_action( 'wp_head', function () {
 	if ( cesoft_pagina() ) {
@@ -369,7 +438,7 @@ get_header();
 $p    = cesoft_pagina();
 $file = get_stylesheet_directory() . '/paginas/' . ( is_front_page() ? 'inicio' : get_post_field( 'post_name', get_queried_object_id() ) ) . '.html';
 if ( $p && is_readable( $file ) ) {
-	echo file_get_contents( $file ); // phpcs:ignore WordPress.Security.EscapeOutput -- HTML del prototipo verificado
+	echo cesoft_formularios( file_get_contents( $file ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- HTML del prototipo verificado
 } else {
 	echo '<main id="contenido" class="section"><div class="container"><p>Contenido no encontrado para esta página.</p></div></main>';
 }

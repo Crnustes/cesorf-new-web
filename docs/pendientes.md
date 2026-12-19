@@ -85,3 +85,10 @@ Generadas con IA por el cliente; se usan porque es lo que entregó. Originales e
 | Unidades · ¿Qué es una unidad? | watermarked_img_18187612062098376336.png (solo 625 px: se ve suave en pantallas retina; el nombre indica marca de agua, no se ve ninguna) |
 | Productos · innovación colectiva | Designer-(5).png |
 | Gestión del conocimiento · ¿Qué es? | Designer-(11).png |
+
+### Lista de espera conectada (2026-12-18)
+- En WordPress el formulario de /talleres-emoactivos/ envía los datos por correo a **inn@cesoft.co** (Post SMTP, remitente inn@cesoft.co; «Responder a» = correo del inscrito). No se guardan en la base de datos. Antispam: campo trampa + tiempo mínimo de 3 s.
+- Textos de interfaz nuevos (requieren aprobación):
+  - Éxito: «Gracias. Recibimos sus datos: le escribiremos cuando abra la próxima edición.»
+  - Error: «No pudimos enviar sus datos. Inténtelo de nuevo o escríbanos a inn@cesoft.co.»
+- En el prototipo estático (GitHub Pages) el formulario sigue sin enviar y muestra el aviso de vista previa.

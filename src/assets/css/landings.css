@@ -656,3 +656,11 @@
     animation: none;
   }
 }
+
+.form__status--ok {
+  background: #e3f4df;
+}
+
+.form__status--error {
+  background: #fde8e8;
+}
